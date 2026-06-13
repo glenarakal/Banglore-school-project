@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_career/screens/home_screen.dart';
+import 'package:school_career/screens/forgot_password_screen.dart';
+import 'package:school_career/screens/sign_up_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -36,7 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
                 const SizedBox(height: 80),
@@ -74,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 // Login Form
                 Container(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
@@ -150,11 +152,20 @@ class _LoginScreenState extends State<LoginScreen> {
                               },
                               activeColor: Colors.purple,
                             ),
-                            const Text('Remember me'),
-                            const Spacer(),
+                            const Expanded(
+                              child: Text(
+                                'Remember me',
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
                             TextButton(
                               onPressed: () {
-                                // Add forgot password functionality
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const ForgotPasswordScreen(),
+                                  ),
+                                );
                               },
                               child: const Text(
                                 'Forgot Password?',
@@ -208,7 +219,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               icon: Image.asset('assets/images/new.png'),
                               iconSize: 30,
                               onPressed: () {
-                                // Google login
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Google Login coming soon')),
+                                );
                               },
                             ),
                             const SizedBox(width: 16),
@@ -216,7 +229,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               icon: Image.asset('assets/images/fbb.png'),
                               iconSize: 48,
                               onPressed: () {
-                                // Facebook login
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Facebook Login coming soon')),
+                                );
                               },
                             ),
                           ],
@@ -228,8 +243,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 24),
 
                 // Sign Up Prompt
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     const Text(
                       "Don't have an account?",
@@ -237,7 +253,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     TextButton(
                       onPressed: () {
-                        // Navigate to sign up screen
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SignUpScreen(),
+                          ),
+                        );
                       },
                       child: const Text(
                         'Sign Up',

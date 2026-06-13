@@ -11,8 +11,8 @@
 //       appBar: AppBar(
 //         title: const Text('School Profile'),
 //         actions: [
-//           IconButton(icon: const Icon(Icons.share), onPressed: () {}),
-//           IconButton(icon: const Icon(Icons.bookmark_border), onPressed: () {}),
+//           IconButton(icon: const Icon(Icons.share), onPressed: () { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sharing school info...'))); }),
+//           IconButton(icon: Icon(_isBookmarked ? Icons.bookmark : Icons.bookmark_border), onPressed: () { setState(() { _isBookmarked = !_isBookmarked; }); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_isBookmarked ? 'Saved to Bookmarks' : 'Removed from Bookmarks'))); }),
 //         ],
 //       ),
 //       body: SingleChildScrollView(
@@ -100,7 +100,7 @@
 //                           borderRadius: BorderRadius.circular(8),
 //                         ),
 //                       ),
-//                       onPressed: () {},
+//                       onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => ApplicationFormScreen(schoolName: widget.schoolName))); },
 //                       child: const Text(
 //                         'Call Now',
 //                         style: TextStyle(
@@ -123,31 +123,31 @@
 //                 children: [
 //                   Expanded(
 //                     child: TextButton(
-//                       onPressed: () {},
+//                       onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => ApplicationFormScreen(schoolName: widget.schoolName))); },
 //                       child: const Text('Basic Info'),
 //                     ),
 //                   ),
 //                   Expanded(
 //                     child: TextButton(
-//                       onPressed: () {},
+//                       onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => ApplicationFormScreen(schoolName: widget.schoolName))); },
 //                       child: const Text('Images'),
 //                     ),
 //                   ),
 //                   Expanded(
 //                     child: TextButton(
-//                       onPressed: () {},
+//                       onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => ApplicationFormScreen(schoolName: widget.schoolName))); },
 //                       child: const Text('Fee Structure'),
 //                     ),
 //                   ),
 //                   Expanded(
 //                     child: TextButton(
-//                       onPressed: () {},
+//                       onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => ApplicationFormScreen(schoolName: widget.schoolName))); },
 //                       child: const Text('Contact'),
 //                     ),
 //                   ),
 //                   Expanded(
 //                     child: TextButton(
-//                       onPressed: () {},
+//                       onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => ApplicationFormScreen(schoolName: widget.schoolName))); },
 //                       child: const Text('Reviews'),
 //                     ),
 //                   ),
@@ -205,6 +205,7 @@
 //   }
 // }
 import 'package:flutter/material.dart';
+import 'package:school_career/screens/application_form_screen.dart';
 
 class SchoolDetailScreen extends StatefulWidget {
   final Map<String, dynamic> school;
@@ -216,6 +217,7 @@ class SchoolDetailScreen extends StatefulWidget {
 }
 
 class _SchoolDetailScreenState extends State<SchoolDetailScreen> {
+  bool _isBookmarked = false;
   int _selectedTabIndex = 0;
 
   @override
@@ -224,8 +226,8 @@ class _SchoolDetailScreenState extends State<SchoolDetailScreen> {
       appBar: AppBar(
         title: const Text('School Profile'),
         actions: [
-          IconButton(icon: const Icon(Icons.share), onPressed: () {}),
-          IconButton(icon: const Icon(Icons.bookmark_border), onPressed: () {}),
+          IconButton(icon: const Icon(Icons.share), onPressed: () { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sharing school info...'))); }),
+          IconButton(icon: Icon(_isBookmarked ? Icons.bookmark : Icons.bookmark_border), onPressed: () { setState(() { _isBookmarked = !_isBookmarked; }); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_isBookmarked ? 'Saved to Bookmarks' : 'Removed from Bookmarks'))); }),
         ],
       ),
       body: Column(
@@ -312,7 +314,7 @@ class _SchoolDetailScreenState extends State<SchoolDetailScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => ApplicationFormScreen(schoolName: widget.school['name'] as String))); },
                     child: const Text(
                       'Call Now',
                       style: TextStyle(

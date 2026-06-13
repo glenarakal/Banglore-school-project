@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:school_career/screens/notifications_screen.dart';
+import 'package:school_career/screens/school_list_screen.dart';
 import 'package:school_career/screens/school_detail_screen.dart';
 
 import '../widgets/school_card.dart';
@@ -173,16 +175,34 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[50],
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.blue),
+              child: Text('EduCare Menu', style: TextStyle(color: Colors.white, fontSize: 24)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings),
+              title: const Text('Settings'),
+              onTap: () { Navigator.pop(context); },
+            ),
+          ],
+        ),
+      ),
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.white,
         titleSpacing: 0,
-        leading: Padding(
+        leading: Builder(
+          builder: (context) => Padding(
           padding: const EdgeInsets.only(left: 16.0),
           child: IconButton(
             icon: const Icon(Icons.menu, color: Colors.black),
-            onPressed: () {},
+            onPressed: () { Scaffold.of(context).openDrawer(); },
           ),
+        ),
         ),
         title: Row(
           children: [
@@ -207,11 +227,11 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.search, color: Colors.black),
-            onPressed: () {},
+            onPressed: () { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Search coming soon'))); },
           ),
           IconButton(
             icon: const Icon(Icons.notifications_none, color: Colors.black),
-            onPressed: () {},
+            onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen())); },
           ),
           const Padding(
             padding: EdgeInsets.only(right: 16.0),
@@ -311,8 +331,8 @@ Column(
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 4, // 3 items per row
-          childAspectRatio: 0.9, // Slightly taller than wide
+          crossAxisCount: 4, 
+          childAspectRatio: 0.75, // Adjusted to prevent bottom overflow
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
         ),
@@ -387,7 +407,7 @@ Column(
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () { Navigator.push(context, MaterialPageRoute(builder: (_) => const SchoolListScreen(categoryName: "Featured Schools"))); },
                     child: const Text(
                       "See All",
                       style: TextStyle(color: Colors.orange),
